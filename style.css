@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #071021, #0f1720); color: #e6eef3; transition: all 0.3s ease; }
+.site-header { display: flex; align-items: center; justify-content: center; padding: 14px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.logo-center { display: flex; justify-content: center; align-items: center; }
+.logo-svg { width: 320px; max-width: 60vw; transition: opacity 0.3s; }
+.hamburger { position: absolute; right: 18px; top: 12px; background: transparent; border: none; padding: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.hamburger-line { width: 24px; height: 3px; background: #e6eef3; transition: 0.3s; }
+.side-menu { position: fixed; right: 0; top: 0; width: 260px; height: 100vh; background: #0f1720; padding: 18px; box-shadow: -10px 0 30px rgba(0,0,0,0.6); z-index: 60; transform: translateX(100%); transition

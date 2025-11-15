@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Management Quest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo-center">
+            <img src="assets/images/logo.svg" alt="File Management Quest" class="logo-svg" onerror="this.style.display='none';">
+        </div>
+        <button id="hamburger" class="hamburger" aria-label="Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </header>
+
+    <nav id="mainMenu" class="side-menu hidden" aria-hidden="true">
+        <ul>
+            <li><a href="#" data-page="home">Home</a></li>
+            <li><a href="#" data-page="topics">Topics</a></li>
+            <li><a href="#" data-page="tools">Tools</a></li>
+            <li><a href="#" data-page="quiz">Quiz</a></li>
+            <li><a href="#" data-page="download">Download</a></li>
+        </ul>
+    </nav>
+
+    <main id="app">
+        <section id="home" class="page">
+            <div class="hero-center">
+                <img src="assets/images/abs_rel_diagram.png" alt="File Management Diagram" class="hero-logo" onerror="this.style.display='none';">
+                <p>Welcome to File Management Quest! Explore paths, searches, and organization in an interactive adventure.</p>
+                <button onclick="showPage('topics')" class="start-btn">Start Quest</button>
+            </div>
+        </section>
+
+        <section id="topics" class="page hidden">
+            <h2>Choose Your Quest</h2>
+            <div class="topics-list">
+                <button class="topic-btn" data-topic="paths">Quest 1: Paths of Destiny (Absolute vs. Relative)</button>
+                <button class="topic-btn" data-topic="search">Quest 2: Search for the Lost Files</button>
+                <button class="topic-btn" data-topic="organize">Quest 3: Folder Fortress</button>
+            </div>
+            <article id="topicContent" class="topic-content"></article>
+        </section>
+
+        <section id="tools" class="page hidden">
+            <h2>Tools — Simulated File Explorer</h2>
+            <div class="tools-grid">
+                <div class="left-panel">
+                    <div class="path-bar" id="pathBar">C:\Users\John\Documents\Projects</div>
+                    <div class="search-row">
+                        <input id="toolSearch" placeholder="Search (e.g., *.txt)" />
+                        <button id="toolSearchBtn">Search</button>
+                    </div>
+                    <div class="quick-access">
+                        <h4>Quick Access</h4>
+                        <div class="icons-row">
+                            <div class="icon">Desktop</div>
+                            <div class="icon">Downloads</div>
+                            <div class="icon">Documents</div>
+                            <div class="icon">Pictures</div>
+                            <div class="icon">Music</div>
+                            <div class="icon">Videos</div>
+                        </div>
+                    </div>
+                    <div class="favorites">
+                        <button class="fav-btn">Add to Favorites</button>
+                    </div>
+                </div>
+                <div class="main-panel">
+                    <div id="explorerArea"></div>
+                    <div id="organizeExample">
+                        <h4>Organize with System Folders</h4>
+                        <p>Drag files into folders below (simulated).</p>
+                        <div class="organize-demo">
+                            <div class="folder demo-docs" ondrop="dropHandler(event, 'Documents')" ondragover="allowDrop(event)">Documents</div>
+                            <div class="folder demo-pics" ondrop="dropHandler(event, 'Pictures')" ondragover="allowDrop(event)">Pictures</div>
+                            <div class="folder demo-music" ondrop="dropHandler(event, 'Music')" ondragover="allowDrop(event)">Music</div>
+                            <div class="file-list">
+                                <div class="file" draggable="true" ondragstart="dragHandler(event)">essay.docx</div>
+                                <div class="file" draggable="true" ondragstart="dragHandler(event)">photo.png</div>
+                                <div class="file" draggable="true" ondragstart="dragHandler(event)">song.mp3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="page hidden">
+            <h2>Quiz — Test Your Knowledge</h2>
+            <div id="quizArea"></div>
+            <div id="quizResult" class="quiz-result"></div>
+        </section>
+
+        <section id="download" class="page hidden">
+            <h2>Download Resources</h2>
+            <p>Download demo code and examples.</p>
+            <ul>
+                <li><a href="cpp_version/filemanagement_cli.cpp" download>filemanagement_cli.cpp</a></li>
+                <li><a href="python_version/app.py" download>app.py</a></li>
+                <li><a href="assets/images/abs_rel_diagram.png" download>abs_rel_diagram.png</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>Prepared for: Navsjang • File Management educational demo</small>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
